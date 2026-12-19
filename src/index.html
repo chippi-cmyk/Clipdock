@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clipdock">
+<title>Clipdock</title>
+<link rel="icon" href="mark.svg"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<script defer src="qr.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+<div class="brand"><img alt="" src="mark.svg">Clipdock</div>
+<div class="controls"><button id="phone" class="pill" hidden><i data-i="phone"></i><span>Connect iPhone</span></button><button id="help" class="square" title="Help & settings" aria-label="Help and settings"><i data-i="help"></i></button></div>
+</nav></header>
+<main>
+<section class="hero">
+<div><h1>Video downloader</h1>
+<div class="sites">
+<span><svg viewBox="0 0 28 20" width="24" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 5.7v8.6l7.5-4.3z" fill="#fff"/></svg>YouTube</span>
+<b></b>
+<span><svg viewBox="0 0 26 28" width="20" aria-hidden="true"><defs><path id="tt" d="M14 2h4a6.1 6.1 0 0 0 6 6.2v4.3a11 11 0 0 1-6-2V18a8 8 0 1 1-9-8v4.5a3.7 3.7 0 1 0 5 3.5Z"/></defs><use href="#tt" x="-1" y="-1" fill="#25f4ee"/><use href="#tt" x="1" y="1" fill="#fe2c55"/><use href="#tt" fill="#0b0c12"/></svg>TikTok</span>
+</div></div>
+<img src="art.svg" alt="" class="art">
+</section>
+<form id="download" class="panel" novalidate>
+<label for="link">Video link</label>
+<div class="input"><i data-i="link"></i><input id="link" type="url" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste a YouTube or TikTok link" required><button type="button" class="minor" id="paste"><i data-i="paste"></i>Paste</button><button type="button" id="clear" class="plain" aria-label="Clear link" hidden><i data-i="x"></i></button></div>
+<p class="notice" role="alert" id="error" hidden></p>
+<div class="modes" role="group" aria-label="Download type">
+<button type="button" id="video" aria-pressed="true"><i data-i="video"></i>Video</button>
+<button type="button" id="audio" aria-pressed="false"><i data-i="music"></i>Audio only</button>
+</div>
+<div class="grid">
+<div id="vidbox"><label for="quality">Video quality</label><div class="select"><i data-i="screen"></i><select id="quality">
+<option value="2160">2160p · 4K</option><option value="1440">1440p · 2K</option><option value="1080" selected>1080p · Full HD</option><option value="720">720p · HD</option><option value="480">480p · SD</option><option value="360">360p</option>
+</select></div></div>
+<div id="audbox" hidden><label for="format">Audio format</label><div class="select"><i data-i="music"></i><select id="format"><option value="mp3">MP3</option><option value="m4a">M4A · AAC</option></select></div></div>
+<div><label for="rate">Audio quality</label><div class="select"><i data-i="wave"></i><select id="rate">
+<option value="320">320 kbps</option><option value="256">256 kbps</option><option value="192" selected>192 kbps</option><option value="128">128 kbps</option><option value="96">96 kbps</option>
+</select></div></div>
+</div>
+<button class="primary" id="submit" type="submit"><i data-i="download"></i><span>Download MP4</span></button>
+<div class="hint"><i data-i="check"></i>Watermark-free when available</div>
+</form>
+<p id="offline" role="status" hidden></p>
+<section class="history">
+<div class="row"><h2><i data-i="history"></i>Recent downloads</h2><button class="text-btn" id="clean" hidden>Clear finished</button></div>
+<div id="items" aria-live="polite"></div>
+<div id="empty">Your downloads will appear here.</div>
+</section>
+<footer>Only download videos you own or have permission to save.</footer>
+</main>
+<dialog id="dialog"><div class="dialog-body">
+<button id="close" class="plain" aria-label="Close dialog"><i data-i="x"></i></button>
+<div id="pairing" hidden>
+<h2>Connect iPhone</h2>
+<p>Keep Clipdock open on this PC and connect your iPhone to the same trusted Wi-Fi.</p>
+<div id="intro"><p>Sharing uses an unencrypted local link. Anyone with the link on this network can request downloads. Allow private networks only if Windows asks.</p>
+<button class="primary" id="enable"><i data-i="phone"></i>Show QR code</button></div>
+<div id="qrview" hidden>
+<div id="qrcode"></div>
+<p>Scan with your camera, then open the link in Safari. Tap <strong>Share</strong> and choose <strong>Add to Home Screen</strong> to keep it handy.</p>
+<div class="select" id="networks" hidden><select id="network" aria-label="Network address"></select></div>
+<button class="minor" id="copy">Copy link</button>
+<p class="small">Enable sharing again after restarting Clipdock. A new network address can require a new scan.</p>
+<button class="text-btn" id="disable">Stop sharing and revoke this link</button>
+</div>
+<p class="notice" id="pair-error" role="alert" hidden></p>
+</div>
+<div id="about" hidden><h2>Using Clipdock</h2>
+<h3>Download a clip</h3><p>Paste a public video link, choose a format and select Download. When it’s ready, choose <strong>Save file</strong> under Recent downloads. On iPhone, check Downloads in Files. You can share an MP4 from Files to Photos.</p>
+<h3>Quality and watermarks</h3><p>Video quality is a maximum, measured on the shorter side. MP4 uses H.264 and AAC. Audio settings are target bitrates. Higher settings can’t restore missing detail. Clipdock skips TikTok formats labeled as watermarked. Marks embedded in the picture can remain.</p>
+<h3>Storage and privacy</h3><p>The first download fetches about 187 MB of tools from GitHub. No account is needed. Temporary files on the PC expire after four hours or when Clipdock exits. Saved copies stay on your device.</p>
+<p id="desktophelp">Use the Clipdock icon in the Windows system tray to reopen or exit the app. Closing the window keeps the app running for your iPhone.</p>
+<p class="small">Clipdock 1.0 · <a href="licenses.txt" target="_blank" rel="noopener">Tools and licenses</a></p>
+</div>
+</div></dialog>
+</body></html>

@@ -1,0 +1,8 @@
+src/Clipdock.exe
+*.user
+*.pdb
+.vs/
+bin/
+obj/
+Thumbs.db
+.DS_Store
