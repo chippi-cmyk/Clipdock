@@ -2,14 +2,14 @@
 
 Save public YouTube videos, Shorts and TikToks as MP4 video or MP3 and M4A audio. Clipdock runs on Windows 10 and 11 (x64). Its iPhone web app connects to your Windows PC over home Wi-Fi.
 
-**[Download Clipdock for Windows](https://github.com/chippi-cmyk/Clipdock/releases/download/v1.0.0/Clipdock-Windows.zip)** · [Read the tutorial](https://clipdock-saves-73.alivelotus2048.chatgpt.site/tutorial.html) · [Visit the website](https://clipdock-saves-73.alivelotus2048.chatgpt.site/)
+**[Download Clipdock.exe for Windows](https://github.com/chippi-cmyk/Clipdock/releases/download/v1.0.0/Clipdock.exe)** · [Read the tutorial](https://clipdock-saves-73.alivelotus2048.chatgpt.site/tutorial.html) · [Visit the website](https://clipdock-saves-73.alivelotus2048.chatgpt.site/)
 
-No sign-in, API key or separate installer is required. Only download videos you own or have permission to save.
+No extraction, installer or sign-in is required. Only download videos you own or have permission to save.
 
 ## Start on Windows
 
-1. Download the Windows ZIP above. In File Explorer, right-click `Clipdock-Windows.zip` and choose **Extract All**.
-2. Open the extracted folder and launch **Clipdock.exe**. The app opens in an Edge window or your default browser.
+1. Download **Clipdock.exe** using the link above.
+2. In File Explorer, open **Downloads** and double-click **Clipdock.exe**. The app opens in an Edge window or your default browser.
 3. In YouTube or TikTok, use **Share** and **Copy link** on a single video.
 4. Paste the link into **Video link**. Choose **Video** or **Audio only**, then select a quality.
 5. Click **Download MP4**, **Download MP3** or **Download M4A**. When the job is ready, select **Save file** in **Recent downloads** to keep a copy.
@@ -43,9 +43,9 @@ The iPhone version needs the PC to stay awake. Enable sharing after each restart
 - **The video won’t download?** Try a fresh link for one public video. Playlists, sign-in-only videos and live streams are unsupported. Some platforms can restrict downloads. Individual source streams have a 2 GB limit.
 - **The phone won’t connect?** Check that sharing is on, both devices use the same home network and the PC is awake. Scan a new code if the PC’s address has changed.
 - **Closed the window?** Double-click the Clipdock icon in the Windows notification area. To quit, right-click it and select **Exit Clipdock**.
-- **Want to uninstall?** Exit Clipdock and remove the extracted app and `%LOCALAPPDATA%\Clipdock`. Copies you saved elsewhere remain on your device.
+- **Want to uninstall?** Exit Clipdock and remove `Clipdock.exe` and `%LOCALAPPDATA%\Clipdock`. Copies you saved elsewhere remain on your device.
 
-An [offline tutorial](Clipdock-Tutorial.html) is included in the Windows ZIP. Open that file in your browser.
+The [optional ZIP](https://github.com/chippi-cmyk/Clipdock/releases/download/v1.0.0/Clipdock-Windows.zip) also includes an offline tutorial.
 
 ## Build from source
 
