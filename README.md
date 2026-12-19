@@ -57,4 +57,10 @@ On a Windows x64 PC with .NET Framework 4.8 and the Framework C# compiler, open 
 
 The resulting `src\Clipdock.exe` embeds the client interface, QR generator, icons and fonts. The app does not require npm. The Windows server and pairing logic are in [Server.cs](src/Server.cs). The download engine, format selection and pinned tool hashes are in [Engine.cs](src/Engine.cs).
 
-See [third-party notices](THIRD-PARTY-NOTICES.txt) for media tools and bundled assets.
+## Code signing policy
+
+The current 1.0.0 download is unsigned. See the [code signing policy](CODE_SIGNING.md) and [privacy policy](PRIVACY.md).
+
+## License
+
+Clipdock’s original code is available under the [MIT license](LICENSE). Third-party tools, fonts and other bundled components retain their own licenses. See [third-party notices](THIRD-PARTY-NOTICES.txt).

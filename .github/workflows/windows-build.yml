@@ -1,0 +1,41 @@
+name: Build Clipdock for Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '.github/workflows/windows-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Check out the selected commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Compile the Windows app and verify its version
+        shell: powershell
+        run: |
+          .\src\Build.ps1
+          $file = Get-Item -LiteralPath 'src\Clipdock.exe'
+          $info = $file.VersionInfo
+          if ($info.ProductName -ne 'Clipdock' -or $info.ProductVersion -ne '1.0.1' -or $info.FileVersion -ne '1.0.1.0') {
+            throw 'Unexpected product or version metadata'
+          }
+          Write-Output "Commit $env:GITHUB_SHA"
+          Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256 | Format-List
+      - name: Archive the unsigned executable for review
+        id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Clipdock-Windows-x64-unsigned
+          path: src/Clipdock.exe
+          if-no-files-found: error
+          retention-days: 14
