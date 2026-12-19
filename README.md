@@ -2,7 +2,7 @@
 
 Save public YouTube videos, Shorts and TikToks as MP4 video or MP3 and M4A audio. Clipdock runs on Windows 10 and 11 (x64). Its iPhone web app connects to your Windows PC over home Wi-Fi.
 
-**[Download Clipdock for Windows](https://clipdock-saves-73.alivelotus2048.chatgpt.site/Clipdock-Windows.zip)** · [Read the tutorial](https://clipdock-saves-73.alivelotus2048.chatgpt.site/tutorial.html) · [Visit the website](https://clipdock-saves-73.alivelotus2048.chatgpt.site/)
+**[Download Clipdock for Windows](https://github.com/chippi-cmyk/Clipdock/releases/download/v1.0.0/Clipdock-Windows.zip)** · [Read the tutorial](https://clipdock-saves-73.alivelotus2048.chatgpt.site/tutorial.html) · [Visit the website](https://clipdock-saves-73.alivelotus2048.chatgpt.site/)
 
 No sign-in, API key or separate installer is required. Only download videos you own or have permission to save.
 
